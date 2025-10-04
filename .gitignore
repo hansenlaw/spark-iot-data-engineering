@@ -1,0 +1,63 @@
+# Spark Portfolio .gitignore
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Spark
+metastore_db/
+derby.log
+spark-warehouse/
+*.log
+
+# Data files (keep structure, ignore content)
+data/*.csv
+data/*.parquet
+data/*.json
+data/processed_*
+data/daily_*
+data/validation_*
+
+# Spark output files
+*.crc
+_SUCCESS
+_committed_*
+_started_*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+temp/
+
+# Logs
+*.log
+logs/
