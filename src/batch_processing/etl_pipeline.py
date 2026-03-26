@@ -7,7 +7,7 @@ from pyspark.sql.types import *
 from config.spark_config import create_spark_session
 
 def create_sample_data(spark):
-    """Membuat sample data untuk demonstrasi"""
+    """Create sample order data for the ETL demonstration."""
     schema = StructType([
         StructField("order_id", IntegerType(), True),
         StructField("customer_id", IntegerType(), True),
@@ -33,73 +33,55 @@ def create_sample_data(spark):
     return spark.createDataFrame(data, schema)
 
 def extract_data(spark, file_path=None):
-    """Extract: Membaca data dari sumber"""
+    """Extract data from a CSV file, or generate sample data if no path is given."""
     if file_path:
         return spark.read.option("header", "true").csv(file_path)
     else:
-        # Gunakan sample data jika file tidak ada
         return create_sample_data(spark)
 
 def transform_data(df):
-    """Transform: Membersihkan dan mentransformasi data"""
-    # Konversi tipe data
+    """Clean and compute derived columns: parse dates, compute totals, filter invalid rows."""
     df = df.withColumn("order_date", F.to_date("order_date", "yyyy-MM-dd"))
     df = df.withColumn("total_amount", F.col("quantity") * F.col("price"))
-    
-    # Tambah kolom derived
     df = df.withColumn("year", F.year("order_date"))
     df = df.withColumn("month", F.month("order_date"))
-    
-    # Filter data yang valid
     df = df.filter(F.col("quantity") > 0)
     df = df.filter(F.col("price") > 0)
-    
     return df
 
 def load_data(df, output_path):
-    """Load: Menyimpan data hasil transformasi ke CSV dengan nama jelas"""
-    from datetime import datetime
-    
-    # Generate timestamp untuk nama file
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"processed_orders_{timestamp}.csv"
-    
-    df.coalesce(1) \
-        .write \
-        .mode("overwrite") \
-        .option("header", "true") \
-        .csv(output_path)
-    
-    print(f"✅ Data saved to CSV: {output_path}/{filename}")
+    """Write transformed data to CSV using pandas (avoids Hadoop native library dependency)."""
+    import os
+    os.makedirs(output_path, exist_ok=True)
+    output_file = os.path.join(output_path, "processed_orders.csv")
+    df.toPandas().to_csv(output_file, index=False)
+    print(f"✅ Data saved to CSV: {output_file}")
 
 def generate_analytics(df):
-    """Membuat analitik dari data"""
+    """Generate sales summaries by category, customer, and region."""
     print("=== ANALYTICS RESULTS ===")
-    
-    # Total penjualan per kategori
+
     category_sales = df.groupBy("category") \
         .agg(F.sum("total_amount").alias("total_sales"),
              F.count("order_id").alias("order_count")) \
         .orderBy(F.desc("total_sales"))
-    
-    print("\n1. Penjualan per Kategori:")
+
+    print("\n1. Sales by Category:")
     category_sales.show()
-    
-    # Top customers
+
     customer_sales = df.groupBy("customer_id") \
         .agg(F.sum("total_amount").alias("total_spent"),
              F.count("order_id").alias("order_count")) \
         .orderBy(F.desc("total_spent"))
-    
+
     print("\n2. Top Customers:")
     customer_sales.show(5)
-    
-    # Penjualan per region
+
     region_sales = df.groupBy("region") \
         .agg(F.sum("total_amount").alias("total_sales")) \
         .orderBy(F.desc("total_sales"))
-    
-    print("\n3. Penjualan per Region:")
+
+    print("\n3. Sales by Region:")
     region_sales.show()
 
 def main():

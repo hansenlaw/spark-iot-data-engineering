@@ -8,9 +8,9 @@ from pyspark.sql.window import Window
 from config.spark_config import create_spark_session
 
 def create_sample_datasets(spark):
-    """Membuat sample datasets untuk demonstrasi SQL"""
-    
-    # Dataset Employees
+    """Create employee and project sample datasets for SQL demonstration."""
+
+    # Employee records
     employees_schema = StructType([
         StructField("emp_id", IntegerType(), True),
         StructField("name", StringType(), True),
@@ -33,7 +33,7 @@ def create_sample_datasets(spark):
     
     employees_df = spark.createDataFrame(employees_data, employees_schema)
     
-    # Dataset Projects
+    # Project records
     projects_schema = StructType([
         StructField("project_id", IntegerType(), True),
         StructField("project_name", StringType(), True),
@@ -56,7 +56,7 @@ def create_sample_datasets(spark):
     return employees_df, projects_df
 
 def basic_sql_operations(spark, employees_df, projects_df):
-    """Demonstrasi operasi SQL dasar"""
+    """Basic SQL operations: SELECT, WHERE, GROUP BY."""
     print("=== BASIC SQL OPERATIONS ===")
     
     # Register as temporary views
@@ -90,7 +90,7 @@ def basic_sql_operations(spark, employees_df, projects_df):
     """).show()
 
 def advanced_sql_operations(spark):
-    """Demonstrasi operasi SQL lanjutan"""
+    """Advanced SQL: JOINs, window functions (RANK, ROW_NUMBER, LAG), and CTEs."""
     print("\n=== ADVANCED SQL OPERATIONS ===")
     
     # 4. JOINs
@@ -141,7 +141,7 @@ def advanced_sql_operations(spark):
     """).show()
 
 def dataframe_api_examples(employees_df, projects_df):
-    """Demonstrasi DataFrame API sebagai alternatif SQL"""
+    """DataFrame API equivalents: groupBy/agg and window functions without SQL strings."""
     print("\n=== DATAFRAME API EXAMPLES ===")
     
     # 7. DataFrame operations equivalent to SQL
@@ -173,7 +173,7 @@ def dataframe_api_examples(employees_df, projects_df):
     salary_percentiles.show()
 
 def complex_analytics(spark):
-    """Analitik kompleks dengan SQL"""
+    """Complex analytics: cohort analysis, department performance with CASE and multi-join."""
     print("\n=== COMPLEX ANALYTICS ===")
     
     # 9. Cohort analysis simulation

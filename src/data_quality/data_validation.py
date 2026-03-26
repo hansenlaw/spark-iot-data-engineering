@@ -7,7 +7,7 @@ from pyspark.sql.types import *
 from config.spark_config import create_spark_session
 
 def create_sample_data_with_quality_issues(spark):
-    """Membuat sample data dengan berbagai quality issues untuk demonstrasi"""
+    """Create a 10-record test dataset with 7 intentionally injected quality issues."""
     schema = StructType([
         StructField("sensor_id", StringType(), True),
         StructField("temperature", DoubleType(), True),
@@ -16,8 +16,8 @@ def create_sample_data_with_quality_issues(spark):
         StructField("location", StringType(), True),
         StructField("battery_level", IntegerType(), True)
     ])
-    
-    # Data dengan berbagai quality issues
+
+    # 3 valid records, 7 with injected defects
     data = [
         ("sensor_001", 25.5, 60.2, "2024-01-01 10:00:00", "Jakarta", 85),
         ("sensor_002", None, 55.8, "2024-01-01 10:01:00", "Surabaya", 90),  # Missing temperature
@@ -34,7 +34,7 @@ def create_sample_data_with_quality_issues(spark):
     return spark.createDataFrame(data, schema)
 
 def data_profiling(df):
-    """Melakukan data profiling untuk memahami kualitas data"""
+    """Profile the dataset: null counts per column, schema, and statistical summary."""
     print("=== DATA PROFILING REPORT ===")
     
     total_records = df.count()
@@ -57,7 +57,7 @@ def data_profiling(df):
     df.select(numeric_columns).describe().show()
 
 def validate_business_rules(df):
-    """Validasi business rules untuk data IoT sensor"""
+    """Check IoT sensor data against defined business rules and report violations."""
     print("\n=== BUSINESS RULES VALIDATION ===")
     
     # Rule 1: Temperature range validation (realistic range: -50 to 80°C)
@@ -100,7 +100,7 @@ def validate_business_rules(df):
         print(f"4. Missing {field}: {missing_count} records")
 
 def data_cleansing(df):
-    """Membersihkan data berdasarkan aturan bisnis"""
+    """Remove records that fail validation rules and fill remaining nulls with defaults."""
     print("\n=== DATA CLEANSING PROCESS ===")
     
     original_count = df.count()
@@ -147,7 +147,7 @@ def data_cleansing(df):
     return df_clean
 
 def create_data_quality_report(df_original, df_clean):
-    """Membuat laporan kualitas data"""
+    """Print a before/after summary with quality score and completeness per column."""
     print("\n=== DATA QUALITY REPORT ===")
     
     original_count = df_original.count()
@@ -211,14 +211,13 @@ def main():
         print("\n5. Generating data quality report...")
         create_data_quality_report(df_raw, df_clean)
         
-        # Save clean data
+        # Save clean data via pandas (Windows compatible)
+        import os
         output_path = "./data/validation_data"
-        df_clean.coalesce(1) \
-            .write \
-            .mode("overwrite") \
-            .option("header", "true") \
-            .csv(output_path)
-        print(f"\n💾 Clean data saved to CSV: {output_path}/clean_sensor_data.csv")
+        os.makedirs(output_path, exist_ok=True)
+        output_file = os.path.join(output_path, "clean_sensor_data.csv")
+        df_clean.toPandas().to_csv(output_file, index=False)
+        print(f"\n💾 Clean data saved to CSV: {output_file}")
         
         print("\n✅ Data Quality Validation Pipeline completed successfully!")
         

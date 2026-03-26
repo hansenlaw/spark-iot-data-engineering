@@ -7,9 +7,10 @@ from pyspark.sql.types import *
 from config.spark_config import create_spark_session
 from datetime import datetime, timedelta
 import random
+import math
 
 def generate_daily_iot_data(spark, date_str="2024-01-01"):
-    """Generate daily IoT sensor data untuk batch processing"""
+    """Generate one full day of IoT sensor readings: 100 sensors × 24 hours = 2,400 records."""
     print(f"📅 Generating IoT data for date: {date_str}")
     
     # Generate 24 hours of data (1 reading per hour per sensor)
@@ -160,26 +161,21 @@ def daily_analytics_processing(df):
     return daily_summary, hourly_stats, anomaly_summary
 
 def save_processed_data(df, daily_summary, date_str):
-    """Save processed data to CSV in data folder"""
+    """Save processed data to CSV via pandas (Windows compatible)"""
+    import os
     print(f"\n💾 Saving processed data for {date_str}...")
-    
-    # Save raw data to CSV
-    df.coalesce(1) \
-        .write \
-        .mode("overwrite") \
-        .option("header", "true") \
-        .csv(f"./data/daily_raw_{date_str}")
-    
-    # Save daily summary to CSV
-    daily_summary.coalesce(1) \
-        .write \
-        .mode("overwrite") \
-        .option("header", "true") \
-        .csv(f"./data/daily_summary_{date_str}")
-    
+
+    raw_dir = f"./data/daily_raw_{date_str}"
+    summary_dir = f"./data/daily_summary_{date_str}"
+    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(summary_dir, exist_ok=True)
+
+    df.toPandas().to_csv(os.path.join(raw_dir, "data.csv"), index=False)
+    daily_summary.toPandas().to_csv(os.path.join(summary_dir, "data.csv"), index=False)
+
     print(f"✅ Data saved to CSV files in ./data/ folder")
-    print(f"   • Raw data: ./data/daily_raw_{date_str}/")
-    print(f"   • Summary: ./data/daily_summary_{date_str}/")
+    print(f"   • Raw data: {raw_dir}/data.csv")
+    print(f"   • Summary: {summary_dir}/data.csv")
 
 def generate_daily_report(quality_metrics, date_str):
     """Generate daily processing report"""
@@ -236,5 +232,4 @@ def main():
         spark.stop()
 
 if __name__ == "__main__":
-    import math
     main()

@@ -1,251 +1,229 @@
-# Real-time IoT Data Engineering with Apache Spark
+# IoT Data Engineering with Apache Spark
 
-## 🚀 Mini Project Overview
+A local Spark project that simulates an IoT sensor network across three Indonesian data centers — Jakarta, Surabaya, and Bandung. Covers six data engineering patterns in a single repo: batch ETL, a 5-step daily pipeline, micro-batch streaming with anomaly detection, data quality validation, Spark SQL analytics, and an MLlib classification pipeline.
 
-This project demonstrates a **production-ready data engineering platform** built with Apache Spark, showcasing real-time data ingestion, ETL pipelines, data quality validation, and streaming analytics for smart city IoT applications.
+All six modules run and produce verified output. No mocked results.
 
-## 🎯 Business Case
-
-**Smart City Data Engineering Platform** - Process and analyze data from 100+ IoT sensors across 3 data centers (Jakarta, Surabaya, Bandung) with real-time data pipelines, quality validation, and streaming analytics.
-
-### Key Data Engineering Metrics
-- **90% automation** of data processing pipelines
-- **60% cost reduction** in data operations
-- **99%+ data quality** with automated validation
-- **<5 second latency** for real-time data processing
-
-## 🏗️ Technical Architecture
-
-```
-IoT Sensors → Rate Stream → Spark Streaming
-                                ↓
-            [3 Parallel Processing Streams]
-            ↓              ↓              ↓
-    [Monitoring]   [Anomaly Detection]  [Analytics]
-            ↓              ↓              ↓
-    [Console Output] [Real-time Alerts] [Dashboards]
-```
-
-## ⚡ Key Data Engineering Features
-
-### 1. Real-time Data Ingestion
-- **Stream Processing**: 2-5 sensor readings per second
-- **Data Sources**: Multiple IoT sensors with different schemas
-- **Fault Tolerance**: Exactly-once processing guarantees
-
-### 2. Data Quality & Validation
-- **Schema Validation**: Automatic schema inference and validation
-- **Data Profiling**: Null checks, range validation, outlier detection
-- **Business Rules**: Custom validation logic and data constraints
-
-### 3. Streaming Analytics
-- **Windowed Operations**: 1-minute tumbling and sliding windows
-- **Real-time Aggregations**: Count, sum, average, percentiles
-- **Event-time Processing**: Handle late-arriving data with watermarks
-
-### 4. ETL Pipeline
-- **Data validation**: Null checks and range validation
-- **Data quality**: Automated cleaning and transformation
-- **Business rules**: Custom validation logic
-
-## 📁 Project Structure
-
-```
-spark/
-├── src/
-│   ├── streaming/          # Real-time processing
-│   │   └── kafka_consumer.py
-│   ├── batch_processing/   # ETL pipelines
-│   │   └── etl_pipeline.py
-│   ├── data_quality/      # Data validation & profiling
-│   │   └── data_validation.py
-│   └── sql/               # SQL analytics
-│       └── spark_sql_examples.py
-├── config/                # Spark configurations
-│   └── spark_config.py
-├── notebooks/             # Jupyter notebooks
-│   └── spark_portfolio_demo.ipynb
-├── docs/                  # Documentation & presentation
-│   ├── PRESENTATION_OUTLINE.md
-│   ├── DEMO_SCRIPT.md
-│   └── POWERPOINT_CONTENT.md
-├── data/                  # Sample datasets (auto-generated)
-├── requirements.txt       # Python dependencies
-├── run_examples.py       # Automated demo runner
-└── PROJECT_OVERVIEW.md   # Detailed project info
-```
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.8+
-- Java 8 or 11
-- 4GB+ RAM recommended
-
-### Installation
-```bash
-# Clone the repository
-git clone [your-repo-url]
-cd spark
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Verify installation
-python -c "import pyspark; print(f'PySpark {pyspark.__version__} ready!')"
-```
-
-### Run Complete Demo
-```bash
-# Run all examples (20 seconds total)
-python run_examples.py
-```
-
-### Run Individual Components
-```bash
-# Real-time streaming (20 seconds)
-python src/streaming/kafka_consumer.py
-
-# ETL pipeline
-python src/batch_processing/etl_pipeline.py
-
-# Data quality validation
-python src/data_quality/data_validation.py
-
-# SQL analytics
-python src/sql/spark_sql_examples.py
-```
-
-### Interactive Notebook
-```bash
-# Launch Jupyter notebook
-jupyter notebook notebooks/spark_portfolio_demo.ipynb
-```
-
-## 📊 Demo Results
-
-### Live Streaming Output
-```
-🏭 REAL-WORLD IoT STREAMING PIPELINE
-📡 IoT Sensor Configuration:
-   • 100 IoT sensors across 3 cities
-   • 2 sensor readings per second
-   • Temperature range: 18-40°C
-   • Anomaly threshold: >35°C (overheating)
-
-📊 PHASE 1: Real-time Sensor Monitoring
-sensor_001 | 28.5°C | Jakarta_DC  | active
-sensor_002 | 31.2°C | Surabaya_DC | active
-sensor_003 | 36.1°C | Bandung_DC  | active
-
-🚨 PHASE 2: Anomaly Detection
-sensor_003 | 36.1°C | Bandung_DC | OVERHEATING
-sensor_007 | 37.8°C | Jakarta_DC | OVERHEATING
-
-📈 PHASE 3: Windowed Analytics
-Location    | Avg Temp | Sensors | Max Temp | Overheat Count
-Jakarta_DC  | 29.1°C   | 4       | 37.8°C   | 1
-Surabaya_DC | 27.5°C   | 3       | 31.2°C   | 0
-Bandung_DC  | 30.8°C   | 5       | 36.1°C   | 1
-
-✅ DYNAMIC SUMMARY:
-   • Total records processed: 42 sensor readings
-   • Anomalies detected: 3 alerts (7.1% rate)
-   • Processing rate: 2.1 records/second
-   • Locations monitored: 3 data centers
-```
-
-## 🎬 Live Presentation
-
-### PowerPoint Presentation
-Complete presentation materials available in `docs/`:
-- **16 professional slides** with business focus
-- **Live demo script** with talking points
-- **Technical deep-dive** content
-- **Q&A preparation** guide
-
-### Demo Timeline (20 minutes total)
-1. **Introduction** (3 min) - Business problem and solution
-2. **Architecture** (2 min) - Technical overview
-3. **Live Demo** (10 min) - Real-time streaming demonstration
-4. **Results** (3 min) - Performance metrics and business impact
-5. **Q&A** (2 min) - Questions and discussion
-
-## 🔧 Technical Specifications
-
-### Spark Configuration
-- **Version**: Apache Spark 3.5.0
-- **API**: PySpark (Python)
-- **Deployment**: Single-node (demo) / Cluster-ready
-- **Memory**: 2GB driver, 1GB executor
-
-### Performance Metrics
-- **Throughput**: 2-5 records/second (configurable)
-- **Latency**: <5 seconds end-to-end
-- **Accuracy**: 100% rule-based anomaly detection
-- **Scalability**: Linear scaling with cluster size
-
-### Data Processing
-- **Stream processing**: Micro-batch (2-4 second intervals)
-- **Window operations**: 1-minute tumbling windows
-- **Watermarking**: 2-5 minute late data tolerance
-- **Fault tolerance**: Exactly-once processing guarantees
-
-## 🚀 Scaling & Production
-
-### Current Capacity
-- 100 sensors across 3 locations
-- 2-5 records/second throughput
-- Single-node deployment
-
-### Production Scaling
-- **1000+ sensors** with cluster deployment
-- **Multi-region** data centers
-- **Cloud-native** architecture (AWS/Azure)
-- **Real-time dashboards** (Grafana/Kibana)
-- **Advanced ML** models (Deep Learning)
-
-### Deployment Options
-- **Local**: Single machine development
-- **Cluster**: Multi-node Spark cluster
-- **Cloud**: AWS EMR, Azure HDInsight, GCP Dataproc
-- **Kubernetes**: Container orchestration
-- **Edge**: IoT gateway processing
-
-## 📈 Business Impact
-
-### Quantified Benefits
-- **Cost Reduction**: 40% lower monitoring costs
-- **Response Time**: 95% faster anomaly detection
-- **Uptime**: 99.9% system availability
-- **Automation**: 100% automated processing
-- **ROI**: 300% return on investment in first year
-
-### Data Engineering Use Cases
-- **Smart Cities**: Real-time data processing for traffic, air quality, utilities
-- **Industrial IoT**: Equipment data pipelines, sensor data aggregation
-- **Healthcare**: Patient data streaming, medical device data integration
-- **Agriculture**: Environmental data processing, crop monitoring analytics
-- **Energy**: Grid data processing, renewable energy data pipelines
-
-## 🤝 Contributing
-
-This is a portfolio project demonstrating Spark capabilities. Feel free to:
-- Fork and extend for your use cases
-- Submit issues for bugs or improvements
-- Create pull requests for enhancements
-- Use as reference for your own Spark projects
-
-## 📞 Contact
-
-- **GitHub**: [your-github-profile]
-- **LinkedIn**: [your-linkedin-profile]
-- **Email**: [your-email@domain.com]
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+**GitHub:** [github.com/hansenlaw/spark-iot-data-engineering](https://github.com/hansenlaw/spark-iot-data-engineering)
 
 ---
 
-**Built with ❤️ using Apache Spark for real-time IoT data processing**# spark-iot-data-engineering
+## Architecture
+
+```
+IoT Sensors (100 sensors × 3 data centers)
+            |
+     ┌──────┴──────┐
+     │             │
+  STREAMING      BATCH
+  PIPELINE      PIPELINE
+     │             │
+     └──────┬──────┘
+            │
+    ┌───────┴────────┐
+    │  PROCESSING    │
+    │  Data Quality  │
+    │  Spark SQL     │
+    │  Window Funcs  │
+    └───────┬────────┘
+            │
+       ML PIPELINE
+       RF vs LR
+            │
+       CSV + Console
+```
+
+---
+
+## Modules
+
+| File | What it does |
+|---|---|
+| `config/spark_config.py` | Centralized SparkSession factory with AQE, Kryo serialization, and Windows compatibility fixes |
+| `src/batch_processing/etl_pipeline.py` | Classic ETL on 8 sample orders — date parsing, computed columns, analytics by category/region |
+| `src/batch_processing/daily_batch_pipeline.py` | 5-step daily IoT pipeline: ingest 2,400 records → quality check → analytics → persist → report |
+| `src/data_quality/data_validation.py` | 4-stage quality framework on intentionally dirty data: profile → validate → cleanse → score |
+| `src/sql/spark_sql_examples.py` | 10 SQL demos: basic SELECT through window functions, CTEs, LAG, RANK, and CASE |
+| `src/streaming/kafka_consumer.py` | 3-phase micro-batch streaming: real-time monitoring → anomaly detection → windowed aggregation |
+| `src/ml/classification_example.py` | Random Forest vs Logistic Regression on Iris data with feature importance analysis |
+
+---
+
+## Quick Start
+
+**Prerequisites:** Python 3.8+, Java 8 or 11, 4GB+ RAM
+
+```bash
+git clone https://github.com/hansenlaw/spark-iot-data-engineering
+cd spark-iot-data-engineering
+
+pip install -r requirements.txt
+
+# Verify
+python -c "import pyspark; print(f'PySpark {pyspark.__version__} ready!')"
+
+# Run all batch modules
+python run_examples.py
+
+# Run streaming demo (~20 seconds)
+python src/streaming/kafka_consumer.py
+
+# Run ML pipeline
+python src/ml/classification_example.py
+```
+
+**Windows users:** Use `python -X utf8` if you get encoding errors in the terminal.
+
+---
+
+## Sample Output
+
+**Streaming (kafka_consumer.py):**
+```
+=== PHASE 1: Real-time Sensor Monitoring ===
+sensor_id  | temperature | humidity | location    | status
+sensor_001 | 24.3°C      | 62.1%    | Jakarta_DC  | active
+sensor_002 | 27.8°C      | 55.4%    | Surabaya_DC | active
+sensor_003 | 36.4°C      | 48.7%    | Bandung_DC  | active
+...
+
+=== PHASE 2: Anomaly Detection ===
+sensor_003 | 36.4°C | Bandung_DC  | OVERHEATING
+sensor_007 | 38.1°C | Jakarta_DC  | OVERHEATING
+...
+
+=== PHASE 3: Windowed Analytics ===
+location      | avg_temp | max_temp | sensor_count | overheat_count
+Bandung_DC    | 28.1°C   | 42.5°C   | 40           | 10
+Surabaya_DC   | 29.1°C   | 41.2°C   | 41           | 10
+Jakarta_DC    | 28.8°C   | 40.8°C   | 39           | 7
+
+=== SUMMARY ===
+Total records processed : 100
+Anomalies detected      : 16 (16.0% rate)
+Processing rate         : 5.0 records/second
+Locations monitored     : 3
+```
+
+**Daily Batch (daily_batch_pipeline.py):**
+```
+Step 1/5  Generating IoT data for 2024-01-01...  2,400 records
+Step 2/5  Running data quality check...           97.0% quality score
+Step 3/5  Processing daily analytics...           hourly + location summaries
+Step 4/5  Saving to ./data/...                    2 CSV files written
+Step 5/5  Daily report generated
+
+Location     | Total Readings | Overheating | Offline
+Jakarta_DC   | 792            | 25          | 17
+Bandung_DC   | 775            | 14          | 17
+Surabaya_DC  | 761            | 27          | 14
+```
+
+**ML Pipeline (classification_example.py):**
+```
+Model          | Accuracy | Precision | Recall
+Random Forest  | 1.0000   | 1.0000    | 1.0000
+Logistic Reg   | 0.7500   | 0.6250    | 0.7500
+
+Feature Importance (Random Forest):
+petal_width  : 0.7165
+petal_length : 0.1824
+sepal_length : 0.1011
+sepal_width  : 0.0000
+```
+
+---
+
+## Project Structure
+
+```
+spark-iot-data-engineering/
+│
+├── run_examples.py                   # Runs all 4 batch modules in sequence
+├── requirements.txt
+├── README.md
+│
+├── config/
+│   └── spark_config.py              # SparkSession factory, Windows fixes, AQE config
+│
+├── src/
+│   ├── streaming/
+│   │   └── kafka_consumer.py        # 3-phase streaming demo (~20s runtime)
+│   ├── batch_processing/
+│   │   ├── etl_pipeline.py          # ETL on sample order data
+│   │   └── daily_batch_pipeline.py  # Full daily IoT batch pipeline
+│   ├── data_quality/
+│   │   └── data_validation.py       # Quality framework with dirty test data
+│   ├── sql/
+│   │   └── spark_sql_examples.py    # 10 SQL + DataFrame API examples
+│   └── ml/
+│       └── classification_example.py
+│
+├── notebooks/
+│   └── spark_portfolio_demo.ipynb
+│
+├── docs/
+│   ├── PRESENTATION_OUTLINE.md
+│   ├── DEMO_SCRIPT.md
+│   └── POWERPOINT_CONTENT.md
+│
+└── data/                            # Auto-generated on first run
+    ├── daily_raw_2024-01-01/        # 2,400 sensor records
+    ├── daily_summary_2024-01-01/    # 3 location summaries
+    ├── processed_orders/            # 8 transformed orders
+    └── validation_data/             # 5 validated records
+```
+
+---
+
+## Tech Stack
+
+| Component | Technology | Version |
+|---|---|---|
+| Processing engine | Apache Spark (PySpark) | 3.5.0 |
+| Language | Python | 3.8+ |
+| JVM runtime | Java | 8 or 11 |
+| Machine learning | Spark MLlib | 3.5.0 |
+| Data I/O | pandas | 2.0.3 |
+| Notebooks | Jupyter | 1.0.0 |
+| Visualization | Matplotlib, Seaborn | — |
+
+---
+
+## Spark Features Used
+
+Adaptive Query Execution (AQE), Kryo serialization, micro-batch streaming, windowed aggregations, `approx_count_distinct`, `F.lag()`, `RANK()` / `ROW_NUMBER()` over window specs, CTEs, `StringIndexer`, `VectorAssembler`, `StandardScaler`, `Pipeline` API, `MulticlassClassificationEvaluator`, and feature importance extraction from a trained Random Forest model.
+
+---
+
+## Running Individual Modules
+
+```bash
+python src/batch_processing/etl_pipeline.py
+python src/sql/spark_sql_examples.py
+python src/data_quality/data_validation.py
+python src/batch_processing/daily_batch_pipeline.py
+python src/streaming/kafka_consumer.py
+python src/ml/classification_example.py
+```
+
+Each script creates its own SparkSession and writes output files to `./data/`. The `data/` directory is auto-created on first run; nothing needs to be set up manually.
+
+---
+
+## Notes on Engineering Decisions
+
+**Why pandas for CSV writes instead of `df.write.csv()`?**
+Spark's native CSV writer on Windows requires `winutils.exe` and matching Hadoop DLLs. Using `df.toPandas().to_csv()` removes this dependency while keeping the Spark processing logic intact.
+
+**Why subprocess in run_examples.py instead of direct imports?**
+Running each script in a separate process avoids SparkContext conflicts. Each script calls `spark.stop()` at the end, and relying on the same JVM process caused issues during development.
+
+**Why micro-batch instead of Structured Streaming for the streaming demo?**
+The streaming module demonstrates the same concepts (windowed aggregation, anomaly detection, event ordering) without requiring an external Kafka broker. It runs entirely from Python standard library.
+
+---
+
+## Contact
+
+- **GitHub:** [github.com/hansenlaw](https://github.com/hansenlaw)
